@@ -43,7 +43,7 @@ export const IMAGES = {
   heroSilhouetteBg: `${BASE}images/bg-gothic-silhouette.jpg`,
   smokeBg: `${BASE}images/bg-gothic-smoke.jpg`,
   artistPortrait: `${BASE}images/artist-natali.jpg`,
-  studioKabinet: `${BASE}images/studio-kabinet.jpg`,
+  studioKabinet: `${BASE}images/studio-kabinet.jpg?v=2`,
   browsWork: `${BASE}images/brows-work.jpg`,
   sizeGuide: `${BASE}images/size-guide.jpg`,
 };
