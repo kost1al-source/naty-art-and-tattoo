@@ -84,26 +84,24 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ locale }) => {
         <div className="mt-16 grid grid-cols-1 gap-8 border-t border-[#24242C] pt-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <div className="iron-frame relative overflow-hidden rounded-sm bg-[#050506]">
-              <FiligreeCorner position="tl" className="absolute left-2 top-2 z-10" />
-              <FiligreeCorner position="tr" className="absolute right-2 top-2 z-10" />
-              <FiligreeCorner position="bl" className="absolute bottom-2 left-2 z-10" />
-              <FiligreeCorner position="br" className="absolute bottom-2 right-2 z-10" />
-              <img
-                src={IMAGES.studioKabinet}
-                alt={t.kabinetTitle}
-                loading="lazy"
-                className="aspect-[16/8.2] w-full object-cover object-center"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050506]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
-                <div>
-                  <h3 className="font-gothic-sc text-2xl font-semibold text-[#EAE6E1]">
-                    {t.kabinetTitle}
-                  </h3>
-                  <p className="mt-1 max-w-xl text-xs text-[#D0CCC6] sm:text-sm">
-                    {t.kabinetSubtitle}
-                  </p>
-                </div>
+              <div className="relative overflow-hidden">
+                <FiligreeCorner position="tl" className="absolute left-2 top-2 z-10" />
+                <FiligreeCorner position="tr" className="absolute right-2 top-2 z-10" />
+                <img
+                  src={IMAGES.studioKabinet}
+                  alt={t.kabinetTitle}
+                  loading="lazy"
+                  className="block h-auto w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050506]/65 via-transparent to-transparent" />
+              </div>
+              <div className="border-t border-[#24242C] bg-[#050506] px-5 py-4">
+                <h3 className="font-gothic-sc text-2xl font-semibold text-[#EAE6E1]">
+                  {t.kabinetTitle}
+                </h3>
+                <p className="mt-1 text-xs text-[#A3A3AC] sm:text-sm">
+                  {t.kabinetSubtitle}
+                </p>
               </div>
             </div>
           </div>
