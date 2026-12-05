@@ -45,7 +45,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxItem]);
 
-  const filterKeys: PortfolioCategory[] = ['all', 'surreal', 'mini', 'emblems'];
+  const filterKeys: PortfolioCategory[] = ['all', 'surreal', 'mini', 'emblems', 'promo'];
 
   return (
     <section id="portfolio" className="relative bg-[#050506] py-20 sm:py-28">
@@ -58,7 +58,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             <p className="text-xs font-semibold tracking-[0.22em] text-[#C81E28] uppercase">
               {t.eyebrow}
             </p>
-            <h2 className="mt-3 font-display text-4xl font-semibold leading-tight text-[#EAE6E1] sm:text-5xl">
+            <h2 className="mt-3 font-gothic-sc text-4xl font-semibold leading-tight text-[#EAE6E1] sm:text-5xl">
               {t.title}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#A3A3AC]">
@@ -93,33 +93,33 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           </div>
         </div>
 
-        {/* Portfolio Grid (3 items fit in clean 3-column layout when All is selected, or centered when filtered) */}
+        {/* Portfolio Grid */}
         <div
           className={`mt-12 grid grid-cols-1 gap-8 ${
             filteredItems.length === 1
               ? 'mx-auto max-w-2xl'
-              : 'md:grid-cols-2 lg:grid-cols-3'
+              : filteredItems.length === 2
+                ? 'mx-auto max-w-5xl md:grid-cols-2'
+                : 'md:grid-cols-2 lg:grid-cols-3'
           }`}
         >
           {filteredItems.map((item) => (
             <article
               key={item.id}
-              className="iron-frame iron-frame-hover group relative flex flex-col overflow-hidden rounded-sm bg-[#050506]"
+              className="iron-frame iron-frame-hover group relative flex flex-col overflow-hidden rounded-sm bg-[#0D0D10]"
             >
               <FiligreeCorner position="tl" className="absolute left-2 top-2 z-20" />
               <FiligreeCorner position="tr" className="absolute right-2 top-2 z-20" />
 
-              {/* Artwork Poster Image (aspect 1:1.05 keeps original posters intact without clipping heads/text) */}
-              <div className="relative aspect-[1/1.05] overflow-hidden bg-[#0A0A0D]">
+              <div className="relative aspect-[1/1.08] overflow-hidden bg-[#050506]">
                 <img
                   src={item.image}
                   alt={item.title[locale]}
                   loading="lazy"
                   className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-[#050506]/25" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D10] via-transparent to-[#050506]/25" />
 
-                {/* Top Price & Status Badges */}
                 <div className="absolute left-4 right-4 top-4 z-10 flex items-center justify-between gap-2">
                   <span className="rounded-sm border border-[#2A2A33] bg-[#050506]/85 px-3 py-1 text-xs font-medium text-[#A3A3AC] backdrop-blur-sm">
                     {item.tag[locale]}
@@ -129,7 +129,6 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   </span>
                 </div>
 
-                {/* Zoom Action */}
                 <button
                   type="button"
                   onClick={() => setLightboxItem(item)}
@@ -141,7 +140,6 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 </button>
               </div>
 
-              {/* Editorial Card Copy */}
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
                   <p className="text-xs font-medium tracking-wider text-[#C81E28]">

@@ -1,6 +1,7 @@
 export type Locale = 'ru' | 'cs' | 'en';
 
-export type PortfolioCategory = 'all' | 'surreal' | 'mini' | 'emblems';
+export type PortfolioCategory = 'all' | 'surreal' | 'mini' | 'emblems' | 'promo';
+export type FinishedCategory = 'all' | 'graphic' | 'floral' | 'minimal';
 
 export interface PortfolioItem {
   id: string;
@@ -17,6 +18,7 @@ export interface PortfolioItem {
 
 export interface FinishedWorkItem {
   id: string;
+  category: Exclude<FinishedCategory, 'all'>;
   image: string;
   styleTag: Record<Locale, string>;
   title: Record<Locale, string>;
@@ -40,37 +42,179 @@ export const INSTAGRAM_HANDLE = '@naty_art_and_tattoo';
 const BASE = import.meta.env.BASE_URL;
 
 export const IMAGES = {
-  heroSilhouetteBg: `${BASE}images/bg-gothic-silhouette.jpg`,
-  smokeBg: `${BASE}images/bg-gothic-smoke.jpg`,
+  heroSilhouetteBg: `${BASE}images/bg-gothic-silhouette.jpg?v=3`,
+  smokeBg: `${BASE}images/bg-gothic-smoke.jpg?v=3`,
   artistPortrait: `${BASE}images/artist-natali.jpg`,
-  studioKabinet: `${BASE}images/studio-kabinet.jpg?v=2`,
-  browsWork: `${BASE}images/brows-work.jpg`,
+  studioKabinet: `${BASE}images/studio-kabinet.jpg?v=3`,
+  browsWork: `${BASE}images/brows-work.jpg?v=3`,
   sizeGuide: `${BASE}images/size-guide.jpg`,
 };
 
 export const FINISHED_TATTOOS: FinishedWorkItem[] = [
   {
     id: 'finished-lily',
-    image: `${BASE}images/tattoo-work-1.jpg`,
+    category: 'floral',
+    image: `${BASE}images/tattoo-work-1.jpg?v=3`,
     styleTag: {
-      ru: 'Графика · Алый акцент',
-      cs: 'Grafika · Karmínový akcent',
-      en: 'Fine Line · Crimson Accent',
+      ru: 'Флористика · Алый акцент',
+      cs: 'Květiny · Karmínový akcent',
+      en: 'Floral · Crimson Accent',
     },
     title: {
-      ru: 'Флористическая композиция на рёбрах',
-      cs: 'Květinová kompozice na žebrech',
-      en: 'Floral Composition on Ribs',
+      ru: 'Лилия с алыми линиями на рёбрах',
+      cs: 'Lilie s karmínovými liniemi na žebrech',
+      en: 'Lily with Crimson Lines on Ribs',
     },
     caption: {
-      ru: 'Воздушная тонкая линия, мягкая точечная растушёвка и нежные алые акценты вдоль анатомической линии тела.',
-      cs: 'Vzdušná jemná linka, měkké stínování a jemné karmínové akcenty podél linie těla.',
-      en: 'Delicate fine linework, soft dot shading, and subtle crimson accents following natural body flow.',
+      ru: 'Изящный цветок с выразительными красными тычинками и плавным стеблем вдоль линии тела.',
+      cs: 'Jemný květ s karmínovými detaily a plynulou linií podél těla.',
+      en: 'Delicate lily with crisp crimson highlights flowing naturally along the torso.',
+    },
+  },
+  {
+    id: 'finished-cross',
+    category: 'graphic',
+    image: `${BASE}images/tattoo-work-cross.jpg`,
+    styleTag: {
+      ru: 'Готика · Орнамент',
+      cs: 'Gotika · Ornament',
+      en: 'Gothic · Ornament',
+    },
+    title: {
+      ru: 'Готический орнаментальный крест на спине',
+      cs: 'Gotický ornamentální kříž na zádech',
+      en: 'Gothic Ornamental Cross on Back',
+    },
+    caption: {
+      ru: 'Симметричный крупный крест с плотной детализацией, тенями и филигранными узорами по оси позвоночника.',
+      cs: 'Symetrický kříž s detailním stínováním a filigránskými vzory podél páteře.',
+      en: 'Symmetrical back centerpiece featuring rich gothic filigree and balanced shading.',
+    },
+  },
+  {
+    id: 'finished-reaper',
+    category: 'graphic',
+    image: `${BASE}images/tattoo-work-reaper.jpg`,
+    styleTag: {
+      ru: 'Графика · Тёмная эстетика',
+      cs: 'Grafika · Temná estetika',
+      en: 'Graphic · Dark Aesthetic',
+    },
+    title: {
+      ru: 'Жнец с косой на предплечье',
+      cs: 'Smrtka s kosou na předloktí',
+      en: 'Grim Reaper on Forearm',
+    },
+    caption: {
+      ru: 'Контрастный чёрно-серый сюжет с проработкой складок, черепа и мягким переходом на кисть.',
+      cs: 'Kontrastní černošedý motiv s propracovanými detaily a přechodem směrem k ruce.',
+      en: 'High-contrast black & grey gothic piece with deep drapery shading onto the wrist.',
+    },
+  },
+  {
+    id: 'finished-angel',
+    category: 'graphic',
+    image: `${BASE}images/tattoo-work-angel.jpg`,
+    styleTag: {
+      ru: 'Графика · Блэкворк',
+      cs: 'Grafika · Blackwork',
+      en: 'Graphic · Blackwork',
+    },
+    title: {
+      ru: 'Крылатый страж на плече',
+      cs: 'Okřídlený strážce na rameni',
+      en: 'Winged Guardian on Upper Arm',
+    },
+    caption: {
+      ru: 'Детализированная композиция с крыльями, доспехами и выразительным объёмом.',
+      cs: 'Detailní kompozice s křídly, zbrojí a hlubokým stínováním.',
+      en: 'Detailed arm composition featuring textured wings and strong contrast.',
+    },
+  },
+  {
+    id: 'finished-koi',
+    category: 'graphic',
+    image: `${BASE}images/tattoo-work-koi.jpg`,
+    styleTag: {
+      ru: 'Графика · Символика',
+      cs: 'Grafika · Symbolika',
+      en: 'Graphic · Symbolism',
+    },
+    title: {
+      ru: 'Два карпа Кои на предплечье',
+      cs: 'Dva kapři Koi na předloktí',
+      en: 'Twin Koi Fish on Forearm',
+    },
+    caption: {
+      ru: 'Чистые контуры, динамика движения и аккуратная точечная штриховка плавников.',
+      cs: 'Čisté linie, dynamický pohyb a jemné stínování ploutví.',
+      en: 'Clean linework and dynamic twin koi motion with delicate fin shading.',
+    },
+  },
+  {
+    id: 'finished-back-flora',
+    category: 'floral',
+    image: `${BASE}images/tattoo-work-back-flora.jpg`,
+    styleTag: {
+      ru: 'Флористика · Луна и солнце',
+      cs: 'Květiny · Slunce a měsíc',
+      en: 'Floral · Celestial',
+    },
+    title: {
+      ru: 'Ботаника и солнце между лопаток',
+      cs: 'Botanika a slunce mezi lopatkami',
+      en: 'Botanicals & Sun on Upper Back',
+    },
+    caption: {
+      ru: 'Утончённый мистический букет с сиянием на верхней части спины.',
+      cs: 'Jemná mystická kytice se sluncem na horní části zad.',
+      en: 'Refined botanical arrangement crowned with a fine-line sun motif.',
+    },
+  },
+  {
+    id: 'finished-arm-flora',
+    category: 'floral',
+    image: `${BASE}images/tattoo-work-arm-flora.jpg`,
+    styleTag: {
+      ru: 'Флористика · Тонкая линия',
+      cs: 'Květiny · Jemná linka',
+      en: 'Floral · Fine Line',
+    },
+    title: {
+      ru: 'Ветвь с цветами на предплечье',
+      cs: 'Květinová větvička na předloktí',
+      en: 'Botanical Branch on Forearm',
+    },
+    caption: {
+      ru: 'Плавная растительная композиция, повторяющая естественный изгиб руки.',
+      cs: 'Plynulá rostlinná kompozice kopírující přirozený tvar ruky.',
+      en: 'Flowing floral stem wrapping softly along the forearm contour.',
+    },
+  },
+  {
+    id: 'finished-ankle',
+    category: 'floral',
+    image: `${BASE}images/tattoo-work-ankle.jpg`,
+    styleTag: {
+      ru: 'Флористика · Щиколотка',
+      cs: 'Květiny · Kotník',
+      en: 'Floral · Ankle',
+    },
+    title: {
+      ru: 'Цветочный браслет на щиколотке',
+      cs: 'Květinový náramek na kotníku',
+      en: 'Floral Wrap on Ankle',
+    },
+    caption: {
+      ru: 'Лёгкие бутоны и листья с чётким контрастным штрихом.',
+      cs: 'Jemné květy a lístky s čistým stínováním.',
+      en: 'Delicate blossoms and leaves wrapping cleanly around the ankle.',
     },
   },
   {
     id: 'finished-script-1',
-    image: `${BASE}images/tattoo-work-2.jpg`,
+    category: 'minimal',
+    image: `${BASE}images/tattoo-work-2.jpg?v=3`,
     styleTag: {
       ru: 'Минимализм · Леттеринг',
       cs: 'Minimalismus · Lettering',
@@ -82,28 +226,69 @@ export const FINISHED_TATTOOS: FinishedWorkItem[] = [
       en: 'Calligraphic Script “Self love”',
     },
     caption: {
-      ru: 'Тончайшая игла и ровный плавный росчерк — аккуратная мини-надпись на линии рёбер.',
-      cs: 'Nejtenčí jehla a plynulý tah — jemný mini-nápis na žebrech.',
-      en: 'Ultra-fine needle precision with clean, delicate lettering on the ribcage.',
+      ru: 'Тончайшая игла и ровный плавный росчерк — аккуратная надпись на линии рёбер.',
+      cs: 'Nejtenčí jehla a plynulý tah — jemný nápis na žebrech.',
+      en: 'Ultra-fine needle precision with clean lettering along the ribcage.',
     },
   },
   {
     id: 'finished-script-2',
-    image: `${BASE}images/tattoo-work-3.jpg`,
+    category: 'minimal',
+    image: `${BASE}images/tattoo-work-3.jpg?v=3`,
     styleTag: {
-      ru: 'Тонкая линия · Минимализм',
-      cs: 'Jemná linka · Minimalismus',
-      en: 'Fine Line · Minimalism',
+      ru: 'Минимализм · Тонкая линия',
+      cs: 'Minimalismus · Jemná linka',
+      en: 'Minimalism · Fine Line',
     },
     title: {
-      ru: 'Изящный рукописный леттеринг',
-      cs: 'Jemný ručně psaný nápis',
-      en: 'Delicate Handwritten Script',
+      ru: 'Рукописная фраза на рёбрах',
+      cs: 'Ručně psaný nápis na žebrech',
+      en: 'Handwritten Rib Script',
     },
     caption: {
-      ru: 'Индивидуальный подбор каллиграфии и точное расположение под изгиб тела.',
-      cs: 'Individuální volba písma a přesné umístění podle tvaru těla.',
-      en: 'Custom typography placement tailored cleanly to the body contour.',
+      ru: 'Индивидуальный подбор шрифта и деликатное расположение под изгибом тела.',
+      cs: 'Individuální volba písma a citlivé umístění podle linie těla.',
+      en: 'Custom script lettering aligned delicately to the body contour.',
+    },
+  },
+  {
+    id: 'finished-hands',
+    category: 'minimal',
+    image: `${BASE}images/tattoo-work-hands.jpg`,
+    styleTag: {
+      ru: 'Минимализм · Красная нить',
+      cs: 'Minimalismus · Červená nit',
+      en: 'Minimalism · Red Thread',
+    },
+    title: {
+      ru: 'Руки и красная нить на предплечье',
+      cs: 'Ruce a červená nit na předloktí',
+      en: 'Hands & Red Thread on Forearm',
+    },
+    caption: {
+      ru: 'Лаконичный контур кистей с ярким алым акцентом.',
+      cs: 'Minimalistická linie rukou s výrazným karmínovým detailem.',
+      en: 'Minimalist one-line hand silhouette joined by a crisp red thread.',
+    },
+  },
+  {
+    id: 'finished-stars',
+    category: 'minimal',
+    image: `${BASE}images/tattoo-work-stars.jpg`,
+    styleTag: {
+      ru: 'Минимализм · Микро-линия',
+      cs: 'Minimalismus · Mikro linka',
+      en: 'Minimalism · Micro Line',
+    },
+    title: {
+      ru: 'Созвездие и звёзды на ключице',
+      cs: 'Souhvězdí a hvězdy na klíční kosti',
+      en: 'Constellation & Stars on Collarbone',
+    },
+    caption: {
+      ru: 'Невесомые точки, звёзды и тонкие лучи на линии плеча и ключицы.',
+      cs: 'Jemné tečky, hvězdy a tenké paprsky v oblasti klíční kosti.',
+      en: 'Featherlight fine-line stars and cosmic sparkles across the collarbone.',
     },
   },
 ];
@@ -265,6 +450,110 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       ],
     },
   },
+  {
+    id: 'random-tattoo',
+    category: 'promo',
+    image: `${BASE}images/promo-random-800.jpg`,
+    priceBadge: {
+      ru: '800 Kč',
+      cs: '800 Kč',
+      en: '800 Kč',
+    },
+    defaultSize: {
+      ru: '2–3 см',
+      cs: '2–3 cm',
+      en: '2–3 cm',
+    },
+    tag: {
+      ru: 'Рубрика · Акция',
+      cs: 'Speciální rubrika',
+      en: 'Special Promo',
+    },
+    title: {
+      ru: 'Рубрика «Рандомное мини-тату»',
+      cs: 'Rubrika „Náhodné mini-tetování“',
+      en: 'Mystery Wheel Mini-Tattoo',
+    },
+    subtitle: {
+      ru: 'Крути колесо фортуны — мини-татуировка всего за 800 Kč',
+      cs: 'Roztočte kolo štěstí — mini-tetování jen za 800 Kč',
+      en: 'Spin the wheel — mini-tattoo for just 800 Kč',
+    },
+    description: {
+      ru: 'Интерактивная рубрика для тех, кто хочет яркий сюрприз! Мини-татуировка со стерильными расходниками и аккуратной линией по фиксированной цене 800 Kč.',
+      cs: 'Zábavná rubrika pro milovníky překvapení! Mini-tetování s kompletním sterilním servisem za fixních 800 Kč.',
+      en: 'A playful mystery session for spontaneous ink lovers — a crisp mini-tattoo at a fixed 800 Kč rate.',
+    },
+    details: {
+      ru: [
+        'Фиксированная стоимость — 800 Kč',
+        'Формат мини-татуировки',
+        'Только качественные стерильные материалы',
+      ],
+      cs: [
+        'Fixní cena — 800 Kč',
+        'Formát mini-tetování',
+        'Kompletní sterilní materiály',
+      ],
+      en: [
+        'Fixed price — 800 Kč',
+        'Mini-tattoo format',
+        'Full sterile single-use setup',
+      ],
+    },
+  },
+  {
+    id: 'gift-certificate',
+    category: 'promo',
+    image: `${BASE}images/promo-certificate.jpg`,
+    priceBadge: {
+      ru: 'Подарок',
+      cs: 'Dárkový poukaz',
+      en: 'Gift Voucher',
+    },
+    defaultSize: {
+      ru: 'Договорной номинал',
+      cs: 'Hodnota dle výběru',
+      en: 'Custom value',
+    },
+    tag: {
+      ru: 'Подарочный сертификат',
+      cs: 'Dárkový poukaz',
+      en: 'Gift Certificate',
+    },
+    title: {
+      ru: 'Подарочный сертификат на татуировку',
+      cs: 'Dárkový poukaz na tetování',
+      en: 'Tattoo Gift Certificate',
+    },
+    subtitle: {
+      ru: 'Готический дизайнерский сертификат для ваших близких',
+      cs: 'Gotický dárkový poukaz pro vaše blízké',
+      en: 'Signature gothic gift voucher for someone special',
+    },
+    description: {
+      ru: 'Эстетичный бумажный или электронный сертификат в фирменном стиле Naty Art & Tattoo на любую сумму или выбранный формат сеанса.',
+      cs: 'Stylový tištěný nebo elektronický poukaz Naty Art & Tattoo na libovolnou částku či konkrétní sezení.',
+      en: 'Printed or digital Naty Art & Tattoo gift voucher available for any amount or session format.',
+    },
+    details: {
+      ru: [
+        'Фирменное готическое оформление',
+        'Любой номинал на ваш выбор',
+        'Можно забрать в студии или оформить онлайн',
+      ],
+      cs: [
+        'Originální gotické zpracování',
+        'Libovolná částka dle přání',
+        'K vyzvednutí ve studiu i elektronicky',
+      ],
+      en: [
+        'Signature gothic print design',
+        'Custom value of your choice',
+        'Studio pickup or digital delivery',
+      ],
+    },
+  },
 ];
 
 export const SIZE_TIERS: SizeTier[] = [
@@ -345,7 +634,7 @@ export const SIZE_TIERS: SizeTier[] = [
 export const COPY = {
   ru: {
     nav: {
-      works: 'Эскизы',
+      works: 'Эскизы и акции',
       gallery: 'Работы',
       brows: 'Брови PMU',
       pricing: 'Цены',
@@ -390,38 +679,45 @@ export const COPY = {
       eyebrow: 'Готовые работы на коже',
       title: 'Галерея татуировок',
       subtitle:
-        'Реализованные проекты в тонкой линии, минимализме и графике. Нажмите на фото, чтобы рассмотреть детали или обсудить похожую идею.',
+        'Реальные реализованные татуировки: от готической графики до тонких ботанических линий и минимализма. Нажмите на любую работу, чтобы рассмотреть её целиком.',
+      filters: {
+        all: 'Все работы (12)',
+        graphic: 'Графика и готика',
+        floral: 'Флористика',
+        minimal: 'Минимализм и надписи',
+      },
       wantSimilar: 'Хочу похожий стиль',
       zoom: 'Увеличить',
     },
     brows: {
       eyebrow: 'Перманентный макияж',
       title: 'Перманентный макияж бровей',
-      lead: 'Естественный, ухоженный взгляд без ежедневного подкрашивания.',
+      lead: 'Естественная красота каждый день без долгого утреннего макияжа.',
       description:
-        'Выполняю перманентный макияж бровей с мягким пудровым эффектом: форма отрисовывается индивидуально с учётом черт лица до начала процедуры, а оттенок пигмента подбирается под ваш цветотип.',
-      stepsTitle: 'Этапы процедуры на примере работы',
+        'Выполняю перманентный макияж бровей с мягким пудровым эффектом: форма отрисовывается индивидуально с учётом черт лица до начала процедуры, а оттенок подбирается под ваш цветотип.',
+      stepsTitle: 'Этапы и преимущества процедуры',
       steps: [
         'До — оценка исходной формы, симметрии и пожеланий',
-        'Отрисовка формы — точное согласование эскиза бровей перед пигментацией',
-        'После — мягкая натуральная тень и аккуратная форма без грубых границ',
+        'Постановка эскиза — точное согласование формы до пигментации',
+        'После — естественный результат, аккуратная форма и долгий эффект',
       ],
-      galleryTitle: 'Результат: До · Отрисовка формы · После',
+      galleryTitle: 'До · Постановка эскиза · После',
       cta: 'Записаться на брови',
-      zoom: 'Рассмотреть работу',
+      zoom: 'Рассмотреть постер',
     },
     portfolio: {
-      eyebrow: 'Свободные эскизы и направления',
-      title: 'Предложения для моделей',
+      eyebrow: 'Свободные эскизы, акции и сертификаты',
+      title: 'Предложения для моделей и подарки',
       subtitle:
-        'Каждая афиша — реальное предложение мастера. Откройте эскиз, чтобы рассмотреть детали, или сразу перенесите его в заявку.',
+        'Актуальные предложения студии: свободные эскизы, рубрика «Рандомное мини-тату за 800 Kč» и подарочные сертификаты.',
       filters: {
-        all: 'Все направления',
+        all: 'Все предложения',
         surreal: 'Готика и сюрреализм',
         mini: 'Мини-тату и цвет',
         emblems: 'Спорт-эмблемы',
+        promo: 'Акции и сертификаты',
       },
-      wantSketch: 'Выбрать эскиз',
+      wantSketch: 'Выбрать предложение',
       zoom: 'Рассмотреть',
     },
     calculator: {
@@ -480,8 +776,8 @@ export const COPY = {
       faqTitle: 'Частые вопросы',
       faqs: [
         {
-          q: 'Как записаться моделью на эскиз из публикаций?',
-          a: 'Выберите нужную карточку в разделе предложений («Дракончик» за 1 200 Kč, «Око / Гриб» от 1 500 Kč или «Эмблемы клубов») и нажмите «Выбрать эскиз» — заявка сразу подставится в форму для отправки в Direct.',
+          q: 'Как записаться моделью на эскиз или «Рандомное тату»?',
+          a: 'Выберите нужную карточку в разделе предложений («Дракончик» за 1 200 Kč, «Рандомное тату» за 800 Kč, «Око / Гриб» от 1 500 Kč) и нажмите «Выбрать предложение» — заявка подставится в форму для Direct.',
         },
         {
           q: 'Можно ли записаться к вам на перманентный макияж бровей?',
@@ -503,7 +799,7 @@ export const COPY = {
       subtitle:
         'Выберите услугу и укажите детали — сайт сформирует готовое сообщение, скопирует его и откроет Instagram Direct мастера.',
       typeLabel: 'Что вас интересует',
-      typeModel: 'Модель на флеш',
+      typeModel: 'Модель / Акция',
       typeCustom: 'Тату по своей идее',
       typeBrows: 'Перманент бровей',
       typeEmblem: 'Эмблема клуба',
@@ -528,7 +824,7 @@ export const COPY = {
   },
   cs: {
     nav: {
-      works: 'Návrhy',
+      works: 'Návrhy a akce',
       gallery: 'Hotové práce',
       brows: 'Obočí PMU',
       pricing: 'Ceny',
@@ -573,38 +869,45 @@ export const COPY = {
       eyebrow: 'Hotové práce na kůži',
       title: 'Galerie tetování',
       subtitle:
-        'Realizované práce v jemné lince, minimalismu a grafice. Kliknutím zvětšíte detail nebo poptáte podobný styl.',
+        'Skutečné realizované práce od gotické grafiky po jemnou botaniku a minimalismus. Kliknutím zvětšíte detail nebo poptáte podobný styl.',
+      filters: {
+        all: 'Všechny práce (12)',
+        graphic: 'Grafika & Gotika',
+        floral: 'Květiny & Botanika',
+        minimal: 'Minimalismus & Nápisy',
+      },
       wantSimilar: 'Chci podobný styl',
       zoom: 'Detail',
     },
     brows: {
       eyebrow: 'Permanentní make-up',
       title: 'Permanentní make-up obočí',
-      lead: 'Přirozený a upravený vzhled bez každodenního líčení.',
+      lead: 'Přirozená krása každý den bez zdlouhavého ranního líčení.',
       description:
         'Provádím pudrové stínování obočí s jemným přechodem: tvar navrhuji a zakresluji individuálně před samotným zákrokem a odstín ladím podle vašeho barevného typu.',
-      stepsTitle: 'Průběh na ukázce práce',
+      stepsTitle: 'Průběh a výhody procedury',
       steps: [
         'Před — zhodnocení přirozeného tvaru, symetrie a přání',
-        'Zakreslení tvaru — přesné odsouhlasení linie před pigmentací',
-        'Po — jemný pudrový efekt bez ostrých nepřirozených hran',
+        'Návrh tvaru — přesné odsouhlasení linie před pigmentací',
+        'Po — přirozený pudrový výsledek a dlouhotrvající efekt',
       ],
-      galleryTitle: 'Výsledek: Před · Zakreslení tvaru · Po',
+      galleryTitle: 'Před · Návrh tvaru · Po',
       cta: 'Objednat se na obočí',
-      zoom: 'Zobrazit detail',
+      zoom: 'Zobrazit plakát',
     },
     portfolio: {
-      eyebrow: 'Volné návrhy a směry',
-      title: 'Nabídky pro modely',
+      eyebrow: 'Volné návrhy, akce a poukazy',
+      title: 'Nabídky pro modely a dárky',
       subtitle:
-        'Každá karta vychází ze skutečné nabídky tatérky. Prohlédněte si detaily nebo motiv rovnou přeneste do poptávky.',
+        'Aktuální nabídky studia: volné flash návrhy, rubrika „Náhodné mini-tetování za 800 Kč“ a dárkové poukazy.',
       filters: {
-        all: 'Všechny styly',
+        all: 'Všechny nabídky',
         surreal: 'Gotika & Surrealismus',
         mini: 'Mini-tetování & Barva',
         emblems: 'Sportovní znaky',
+        promo: 'Akce & Poukazy',
       },
-      wantSketch: 'Vybrat návrh',
+      wantSketch: 'Vybrat nabídku',
       zoom: 'Detail',
     },
     calculator: {
@@ -664,7 +967,7 @@ export const COPY = {
       faqs: [
         {
           q: 'Jak se přihlásit jako model na volný flash?',
-          a: 'Vyberte kartu v sekci nabídek (Dráček za 1 200 Kč, Oko / Houba od 1 500 Kč nebo Znaky klubů) a klikněte na „Vybrat návrh“ — text se automaticky předvyplní.',
+          a: 'Vyberte kartu v sekci nabídek (Dráček za 1 200 Kč, Náhodné tetování za 800 Kč, Oko / Houba od 1 500 Kč) a klikněte na „Vybrat nabídku“ — text se automaticky předvyplní.',
         },
         {
           q: 'Mohu se objednat i na permanentní make-up obočí?',
@@ -686,7 +989,7 @@ export const COPY = {
       subtitle:
         'Vyplňte základní údaje — formulář sestaví přehlednou zprávu, zkopíruje ji a otevře Instagram Direct tatérky.',
       typeLabel: 'O jakou službu máte zájem',
-      typeModel: 'Model na flash',
+      typeModel: 'Model / Akce',
       typeCustom: 'Tetování na míru',
       typeBrows: 'PMU obočí',
       typeEmblem: 'Znak klubu',
@@ -711,7 +1014,7 @@ export const COPY = {
   },
   en: {
     nav: {
-      works: 'Flash',
+      works: 'Flash & Promos',
       gallery: 'Gallery',
       brows: 'PMU Brows',
       pricing: 'Pricing',
@@ -756,38 +1059,45 @@ export const COPY = {
       eyebrow: 'Finished Works on Skin',
       title: 'Tattoo Portfolio Gallery',
       subtitle:
-        'Completed pieces in fine-line, minimalism, and graphic style. Click any piece to inspect up close or request a similar style.',
+        'Real completed tattoos from gothic blackwork to fine botanical lines and minimalism. Click any piece to inspect up close or request a similar style.',
+      filters: {
+        all: 'All works (12)',
+        graphic: 'Graphic & Gothic',
+        floral: 'Floral & Botanical',
+        minimal: 'Minimalism & Script',
+      },
       wantSimilar: 'Request Similar Style',
       zoom: 'Inspect',
     },
     brows: {
       eyebrow: 'Permanent Makeup',
       title: 'Permanent Eyebrow Makeup',
-      lead: 'Natural, defined brows every day without daily makeup.',
+      lead: 'Effortless natural beauty every day without daily brow makeup.',
       description:
         'I perform soft powder / ombré permanent brow makeup: brow geometry is carefully mapped to your facial features before pigment application, and shades are matched to your natural undertone.',
-      stepsTitle: 'Procedure Flow',
+      stepsTitle: 'Procedure Highlights',
       steps: [
         'Before — assessing natural symmetry, hair growth, and desired shape',
         'Shape mapping — exact outline approved together prior to shading',
-        'After — soft powdery gradient with clean, natural-looking edges',
+        'After — natural powdery finish and long-lasting definition',
       ],
-      galleryTitle: 'Result: Before · Shape Mapping · After',
+      galleryTitle: 'Before · Shape Mapping · After',
       cta: 'Book Brow Appointment',
-      zoom: 'Inspect Result',
+      zoom: 'Inspect Poster',
     },
     portfolio: {
-      eyebrow: 'Available Flash & Directions',
-      title: 'Model Calls & Flash',
+      eyebrow: 'Available Flash, Promos & Vouchers',
+      title: 'Model Calls & Offers',
       subtitle:
-        'Each card represents a real studio offer. Inspect any design up close or carry it straight into your booking brief.',
+        'Current studio offers: original flash designs, Mystery Mini-Tattoo (800 Kč), and gothic gift certificates.',
       filters: {
-        all: 'All works',
+        all: 'All offers',
         surreal: 'Dark & Surreal',
         mini: 'Mini & Color',
         emblems: 'Club Emblems',
+        promo: 'Promos & Gifts',
       },
-      wantSketch: 'Select Piece',
+      wantSketch: 'Select Offer',
       zoom: 'Inspect',
     },
     calculator: {
@@ -847,7 +1157,7 @@ export const COPY = {
       faqs: [
         {
           q: 'How do I apply for a model flash slot?',
-          a: 'Choose a card in the flash section (1,200 Kč Mini-Dragon, Surrealism from 1,500 Kč, or Sports Emblems) and click "Select Piece" to pre-fill your DM brief.',
+          a: 'Choose a card in the offers section (1,200 Kč Mini-Dragon, 800 Kč Mystery Mini, or Surrealism from 1,500 Kč) and click "Select Offer" to pre-fill your DM brief.',
         },
         {
           q: 'Can I book permanent eyebrow makeup as well?',
@@ -869,7 +1179,7 @@ export const COPY = {
       subtitle:
         'Select your service and fill in the essentials — your structured brief is copied and Instagram opens ready to paste.',
       typeLabel: 'Service',
-      typeModel: 'Model Flash Slot',
+      typeModel: 'Model / Promo',
       typeCustom: 'Custom Tattoo',
       typeBrows: 'PMU Brows',
       typeEmblem: 'Club Emblem',

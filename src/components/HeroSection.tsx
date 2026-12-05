@@ -19,17 +19,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="top"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#050506] pb-16 pt-28 sm:pb-24 sm:pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#000000] pb-16 pt-28 sm:pb-24 sm:pt-32"
     >
-      {/* Gothic silhouette & crimson mist atmospheric background */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {/* Real gothic backgrounds provided by the artist: crimson smoke left + horned silhouette right */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img
+          src={IMAGES.smokeBg}
+          alt=""
+          className="absolute left-0 top-0 h-full w-auto max-w-[65%] object-contain object-left-bottom opacity-65 mix-blend-screen"
+        />
         <img
           src={IMAGES.heroSilhouetteBg}
           alt=""
-          className="h-full w-full object-cover object-right opacity-55"
+          className="absolute right-0 top-0 h-full w-auto max-w-[60%] object-contain object-right opacity-75 mix-blend-screen"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050506] via-[#050506]/82 to-[#050506]/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-[#050506]/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050506]/90 via-[#050506]/65 to-[#050506]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-[#050506]/65" />
       </div>
       <div className="pointer-events-none absolute inset-0 gothic-grain" aria-hidden="true" />
 
@@ -56,7 +61,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {t.subtitle}
           </p>
 
-          {/* Primary Actions */}
           <div className="hero-reveal mt-9 flex flex-wrap items-center gap-4">
             <button
               type="button"
@@ -76,7 +80,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </button>
           </div>
 
-          {/* Grounded Studio Anchor Strip */}
           <div className="hero-reveal mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#24242C] pt-6 text-sm text-[#A3A3AC]">
             <div className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[#C81E28]" />
@@ -96,7 +99,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Right Gothic Artwork Showcase */}
         <div className="relative lg:col-span-6">
           <div className="hero-artwork relative mx-auto max-w-lg lg:max-w-none">
-            {/* Background offset frame: Mini Dragons */}
             <div className="relative ml-auto w-[86%] sm:w-[82%]">
               <button
                 type="button"
@@ -120,7 +122,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </button>
             </div>
 
-            {/* Foreground overlapping gothic frame: Surreal Flash */}
             <div className="relative -mt-32 w-[60%] sm:-mt-40 sm:w-[56%]">
               <button
                 type="button"

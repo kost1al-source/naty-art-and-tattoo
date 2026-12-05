@@ -12,13 +12,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ locale }) => {
   return (
     <section id="artist" className="relative overflow-hidden bg-[#0D0D10] py-20 sm:py-28">
       {/* Subtle crimson smoke texture */}
-      <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-45" aria-hidden="true">
         <img
           src={IMAGES.smokeBg}
           alt=""
-          className="h-full w-full object-cover object-right"
+          className="ml-auto h-full w-auto object-contain object-right mix-blend-screen"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D10] via-[#0D0D10]/85 to-[#0D0D10]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D10] via-[#0D0D10]/85 to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">

@@ -80,13 +80,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ locale, prefill 
   return (
     <section id="booking" className="relative overflow-hidden bg-[#0D0D10] py-20 sm:py-28">
       {/* Subtle crimson smoke atmosphere */}
-      <div className="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-55" aria-hidden="true">
         <img
           src={IMAGES.smokeBg}
           alt=""
-          className="h-full w-full object-cover object-bottom"
+          className="h-full w-auto object-contain object-left-bottom mix-blend-screen"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-[#0D0D10]/70 to-[#0D0D10]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-[#0D0D10]/65 to-[#0D0D10]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">

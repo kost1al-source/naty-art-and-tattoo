@@ -64,36 +64,33 @@ export const BrowsSection: React.FC<BrowsSectionProps> = ({ locale, onBookBrows 
             </button>
           </div>
 
-          {/* Right Framed Brows Showcase */}
+          {/* Right Framed Full-Res Brows Poster (1200x1280 uncropped) */}
           <div className="lg:col-span-6">
-            <div className="iron-frame iron-frame-hover group relative overflow-hidden rounded-sm bg-[#050506] p-3">
+            <div className="iron-frame iron-frame-hover group relative mx-auto max-w-lg overflow-hidden rounded-sm bg-[#050506] p-3">
               <FiligreeCorner position="tl" className="absolute left-2 top-2 z-20" />
               <FiligreeCorner position="tr" className="absolute right-2 top-2 z-20" />
-              <FiligreeCorner position="bl" className="absolute bottom-2 left-2 z-20" />
-              <FiligreeCorner position="br" className="absolute bottom-2 right-2 z-20" />
 
               <div className="relative overflow-hidden rounded-sm bg-[#050506]">
                 <img
                   src={IMAGES.browsWork}
                   alt={t.galleryTitle}
                   loading="lazy"
-                  className="aspect-[16/11] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+                  className="block h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050506]/85 via-transparent to-transparent" />
+              </div>
 
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
-                  <span className="rounded-sm border border-[#2A2A33] bg-[#050506]/90 px-3 py-1.5 text-xs font-medium text-[#EAE6E1]">
-                    {t.galleryTitle}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setLightboxOpen(true)}
-                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-sm border border-[#C81E28]/60 bg-[#9E131B]/90 px-3.5 py-1.5 text-xs font-medium text-[#EAE6E1] hover:bg-[#C81E28]"
-                  >
-                    <Expand className="h-3.5 w-3.5" />
-                    <span>{t.zoom}</span>
-                  </button>
-                </div>
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#24242C] pt-3">
+                <span className="text-xs font-medium text-[#A3A3AC] sm:text-sm">
+                  {t.galleryTitle}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-[#C81E28]/60 bg-[#9E131B]/90 px-3.5 py-1.5 text-xs font-medium text-[#EAE6E1] hover:bg-[#C81E28]"
+                >
+                  <Expand className="h-3.5 w-3.5" />
+                  <span>{t.zoom}</span>
+                </button>
               </div>
             </div>
           </div>
@@ -110,7 +107,7 @@ export const BrowsSection: React.FC<BrowsSectionProps> = ({ locale, onBookBrows 
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="iron-frame relative w-full max-w-3xl overflow-hidden rounded-sm bg-[#0D0D10] p-4"
+            className="iron-frame relative w-full max-w-2xl overflow-hidden rounded-sm bg-[#0D0D10] p-4"
           >
             <button
               type="button"
