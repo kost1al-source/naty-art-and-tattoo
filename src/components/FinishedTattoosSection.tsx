@@ -95,7 +95,11 @@ export const FinishedTattoosSection: React.FC<FinishedTattoosSectionProps> = ({
                   src={work.image}
                   alt={work.title[locale]}
                   loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                  className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${
+                    work.id === 'finished-stars'
+                      ? 'object-contain'
+                      : 'object-cover object-center'
+                  }`}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D10] via-transparent to-[#050506]/30" />
 

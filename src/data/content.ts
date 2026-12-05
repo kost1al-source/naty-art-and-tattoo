@@ -46,7 +46,7 @@ export const IMAGES = {
   smokeBg: `${BASE}images/bg-gothic-smoke.jpg?v=3`,
   artistPortrait: `${BASE}images/artist-natali.jpg`,
   studioKabinet: `${BASE}images/studio-kabinet.jpg?v=3`,
-  browsWork: `${BASE}images/brows-work.jpg?v=3`,
+  browsWork: `${BASE}images/brows-work.jpg?v=4`,
   sizeGuide: `${BASE}images/size-guide.jpg`,
 };
 
@@ -453,7 +453,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: 'random-tattoo',
     category: 'promo',
-    image: `${BASE}images/promo-random-800.jpg`,
+    image: `${BASE}images/promo-random-800.jpg?v=4`,
     priceBadge: {
       ru: '800 Kč',
       cs: '800 Kč',
@@ -505,7 +505,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: 'gift-certificate',
     category: 'promo',
-    image: `${BASE}images/promo-certificate.jpg`,
+    image: `${BASE}images/promo-certificate.jpg?v=4`,
     priceBadge: {
       ru: 'Подарок',
       cs: 'Dárkový poukaz',

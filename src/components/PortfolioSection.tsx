@@ -111,14 +111,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <FiligreeCorner position="tl" className="absolute left-2 top-2 z-20" />
               <FiligreeCorner position="tr" className="absolute right-2 top-2 z-20" />
 
-              <div className="relative aspect-[1/1.08] overflow-hidden bg-[#050506]">
+              <div className="relative flex h-[390px] items-center justify-center overflow-hidden bg-[#050506] p-3 sm:h-[420px]">
                 <img
                   src={item.image}
                   alt={item.title[locale]}
                   loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D10] via-transparent to-[#050506]/25" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D0D10]/85 to-transparent" />
 
                 <div className="absolute left-4 right-4 top-4 z-10 flex items-center justify-between gap-2">
                   <span className="rounded-sm border border-[#2A2A33] bg-[#050506]/85 px-3 py-1 text-xs font-medium text-[#A3A3AC] backdrop-blur-sm">
