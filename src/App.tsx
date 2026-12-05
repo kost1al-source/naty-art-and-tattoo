@@ -2,12 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Locale, PortfolioCategory, PortfolioItem } from './data/content';
+import {
+  FinishedWorkItem,
+  Locale,
+  PortfolioCategory,
+  PortfolioItem,
+} from './data/content';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { AboutSection } from './components/AboutSection';
+import { FinishedTattoosSection } from './components/FinishedTattoosSection';
+import { BrowsSection } from './components/BrowsSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { SizeCalculatorSection } from './components/SizeCalculatorSection';
-import { AboutSection } from './components/AboutSection';
 import { ProcessFaqSection } from './components/ProcessFaqSection';
 import { BookingPrefill, BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
@@ -88,15 +95,37 @@ export function App() {
   };
 
   const handleSelectPiece = (item: PortfolioItem) => {
-    const type =
-      item.category === 'emblems'
-        ? 'emblem'
-        : 'model';
+    const type = item.category === 'emblems' ? 'emblem' : 'model';
 
     setPrefill({
       type,
       sketch: `${item.title[locale]} (${item.priceBadge[locale]})`,
       size: item.defaultSize[locale],
+      nonce: Date.now(),
+    });
+    scrollToId('booking');
+  };
+
+  const handleSelectFinishedStyle = (work: FinishedWorkItem) => {
+    setPrefill({
+      type: 'custom',
+      sketch: `${work.title[locale]} (${work.styleTag[locale]})`,
+      size: locale === 'ru' ? '5 см' : '5 cm',
+      nonce: Date.now(),
+    });
+    scrollToId('booking');
+  };
+
+  const handleBookBrows = () => {
+    setPrefill({
+      type: 'brows',
+      sketch:
+        locale === 'ru'
+          ? 'Перманентный макияж бровей (пудровое напыление)'
+          : locale === 'cs'
+            ? 'Permanentní make-up obočí (pudrové stínování)'
+            : 'Permanent Eyebrow Makeup (powder shading)',
+      size: '',
       nonce: Date.now(),
     });
     scrollToId('booking');
@@ -131,13 +160,18 @@ export function App() {
           onNavigate={scrollToId}
           onSelectFeatured={handleSelectFeatured}
         />
+        <AboutSection locale={locale} />
+        <FinishedTattoosSection
+          locale={locale}
+          onSelectStyle={handleSelectFinishedStyle}
+        />
+        <BrowsSection locale={locale} onBookBrows={handleBookBrows} />
         <PortfolioSection
           locale={locale}
           externalFilter={portfolioFilter}
           onSelectPiece={handleSelectPiece}
         />
         <SizeCalculatorSection locale={locale} onBookSize={handleBookSize} />
-        <AboutSection locale={locale} />
         <ProcessFaqSection locale={locale} />
         <BookingSection locale={locale} prefill={prefill} />
       </main>

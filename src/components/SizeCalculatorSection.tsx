@@ -81,7 +81,7 @@ export const SizeCalculatorSection: React.FC<SizeCalculatorSectionProps> = ({
   };
 
   return (
-    <section id="pricing" className="relative overflow-hidden bg-[#050506] py-20 sm:py-28">
+    <section id="pricing" className="relative overflow-hidden bg-[#0D0D10] py-20 sm:py-28">
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full crimson-aura blur-3xl"
         aria-hidden="true"

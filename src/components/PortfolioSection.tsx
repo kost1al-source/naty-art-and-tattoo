@@ -48,7 +48,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   const filterKeys: PortfolioCategory[] = ['all', 'surreal', 'mini', 'emblems'];
 
   return (
-    <section id="portfolio" className="relative bg-[#0D0D10] py-20 sm:py-28">
+    <section id="portfolio" className="relative bg-[#050506] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <GothicDivider className="mb-14" />
 

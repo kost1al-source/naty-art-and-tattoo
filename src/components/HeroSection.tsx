@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowDownRight, MapPin, Sparkles } from 'lucide-react';
-import { COPY, INSTAGRAM_HANDLE, Locale } from '../data/content';
+import { COPY, IMAGES, INSTAGRAM_HANDLE, Locale } from '../data/content';
 import { FiligreeCorner, MoonPhaseMark } from './GothicOrnaments';
 
 interface HeroSectionProps {
@@ -21,31 +21,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="top"
       className="relative flex min-h-screen items-center overflow-hidden bg-[#050506] pb-16 pt-28 sm:pb-24 sm:pt-32"
     >
-      {/* Atmospheric background layers */}
+      {/* Gothic silhouette & crimson mist atmospheric background */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <img
+          src={IMAGES.heroSilhouetteBg}
+          alt=""
+          className="h-full w-full object-cover object-right opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050506] via-[#050506]/82 to-[#050506]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-[#050506]/70" />
+      </div>
       <div className="pointer-events-none absolute inset-0 gothic-grain" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -top-32 right-[-10%] h-[680px] w-[680px] rounded-full crimson-aura blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-48 left-[-12%] h-[540px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(163,163,172,0.06)_0%,rgba(5,5,6,0)_70%)] blur-2xl"
-        aria-hidden="true"
-      />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
         <div className="lg:col-span-6">
-          <div className="hero-reveal mb-6 inline-flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#A3A3AC] uppercase">
+          <div className="hero-reveal mb-5 inline-flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#A3A3AC] uppercase">
             <MoonPhaseMark className="h-3.5 w-auto text-[#EAE6E1]" />
             <span>{t.eyebrow}</span>
           </div>
 
-          <h1 className="hero-reveal font-display text-5xl font-semibold leading-[1.02] tracking-tight text-[#EAE6E1] sm:text-6xl xl:text-[4.5rem]">
+          <p className="hero-reveal mb-2 font-blackletter text-2xl text-[#C81E28] sm:text-3xl">
+            Naty Art &amp; Tattoo
+          </p>
+
+          <h1 className="hero-reveal font-gothic-sc text-5xl font-semibold leading-[1.03] tracking-tight text-[#EAE6E1] sm:text-6xl xl:text-[4.25rem]">
             {t.titleStart}{' '}
-            <span className="block italic font-normal text-[#C81E28]">{t.titleAccent}</span>
+            <span className="font-display block italic font-normal text-[#C81E28] normal-case">
+              {t.titleAccent}
+            </span>
           </h1>
 
-          <p className="hero-reveal mt-6 max-w-xl text-base leading-relaxed text-[#A3A3AC] sm:text-lg">
+          <p className="hero-reveal mt-6 max-w-xl text-base leading-relaxed text-[#D0CCC6] sm:text-lg">
             {t.subtitle}
           </p>
 
@@ -54,7 +61,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('booking')}
-              className="group inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#C81E28]/70 bg-[#9E131B] px-7 py-3 text-sm font-semibold tracking-wide text-[#EAE6E1] shadow-[0_0_32px_rgba(158,19,27,0.35)] transition-all hover:bg-[#C81E28]"
+              className="group inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#C81E28]/70 bg-[#9E131B] px-7 py-3 text-sm font-semibold tracking-wide text-[#EAE6E1] shadow-[0_0_32px_rgba(158,19,27,0.45)] transition-all hover:bg-[#C81E28]"
             >
               <span>{t.ctaPrimary}</span>
               <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -62,8 +69,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <button
               type="button"
-              onClick={() => onNavigate('portfolio')}
-              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-sm border border-[#2A2A33] bg-[#0D0D10] px-7 py-3 text-sm font-medium tracking-wide text-[#EAE6E1] transition-colors hover:border-[#A3A3AC]/50 hover:bg-[#15151A]"
+              onClick={() => onNavigate('finished-gallery')}
+              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-sm border border-[#2A2A33] bg-[#0D0D10]/90 px-7 py-3 text-sm font-medium tracking-wide text-[#EAE6E1] backdrop-blur-sm transition-colors hover:border-[#A3A3AC]/50 hover:bg-[#15151A]"
             >
               <span>{t.ctaSecondary}</span>
             </button>

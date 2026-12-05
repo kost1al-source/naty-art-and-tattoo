@@ -15,6 +15,14 @@ export interface PortfolioItem {
   tag: Record<Locale, string>;
 }
 
+export interface FinishedWorkItem {
+  id: string;
+  image: string;
+  styleTag: Record<Locale, string>;
+  title: Record<Locale, string>;
+  caption: Record<Locale, string>;
+}
+
 export interface SizeTier {
   id: string;
   label: Record<Locale, string>;
@@ -30,6 +38,75 @@ export const INSTAGRAM_URL =
 export const INSTAGRAM_HANDLE = '@naty_art_and_tattoo';
 
 const BASE = import.meta.env.BASE_URL;
+
+export const IMAGES = {
+  heroSilhouetteBg: `${BASE}images/bg-gothic-silhouette.jpg`,
+  smokeBg: `${BASE}images/bg-gothic-smoke.jpg`,
+  artistPortrait: `${BASE}images/artist-natali.jpg`,
+  studioKabinet: `${BASE}images/studio-kabinet.jpg`,
+  browsWork: `${BASE}images/brows-work.jpg`,
+  sizeGuide: `${BASE}images/size-guide.jpg`,
+};
+
+export const FINISHED_TATTOOS: FinishedWorkItem[] = [
+  {
+    id: 'finished-lily',
+    image: `${BASE}images/tattoo-work-1.jpg`,
+    styleTag: {
+      ru: 'Графика · Алый акцент',
+      cs: 'Grafika · Karmínový akcent',
+      en: 'Fine Line · Crimson Accent',
+    },
+    title: {
+      ru: 'Флористическая композиция на рёбрах',
+      cs: 'Květinová kompozice na žebrech',
+      en: 'Floral Composition on Ribs',
+    },
+    caption: {
+      ru: 'Воздушная тонкая линия, мягкая точечная растушёвка и нежные алые акценты вдоль анатомической линии тела.',
+      cs: 'Vzdušná jemná linka, měkké stínování a jemné karmínové akcenty podél linie těla.',
+      en: 'Delicate fine linework, soft dot shading, and subtle crimson accents following natural body flow.',
+    },
+  },
+  {
+    id: 'finished-script-1',
+    image: `${BASE}images/tattoo-work-2.jpg`,
+    styleTag: {
+      ru: 'Минимализм · Леттеринг',
+      cs: 'Minimalismus · Lettering',
+      en: 'Minimalism · Script',
+    },
+    title: {
+      ru: 'Каллиграфическая надпись «Self love»',
+      cs: 'Kaligrafický nápis „Self love“',
+      en: 'Calligraphic Script “Self love”',
+    },
+    caption: {
+      ru: 'Тончайшая игла и ровный плавный росчерк — аккуратная мини-надпись на линии рёбер.',
+      cs: 'Nejtenčí jehla a plynulý tah — jemný mini-nápis na žebrech.',
+      en: 'Ultra-fine needle precision with clean, delicate lettering on the ribcage.',
+    },
+  },
+  {
+    id: 'finished-script-2',
+    image: `${BASE}images/tattoo-work-3.jpg`,
+    styleTag: {
+      ru: 'Тонкая линия · Минимализм',
+      cs: 'Jemná linka · Minimalismus',
+      en: 'Fine Line · Minimalism',
+    },
+    title: {
+      ru: 'Изящный рукописный леттеринг',
+      cs: 'Jemný ručně psaný nápis',
+      en: 'Delicate Handwritten Script',
+    },
+    caption: {
+      ru: 'Индивидуальный подбор каллиграфии и точное расположение под изгиб тела.',
+      cs: 'Individuální volba písma a přesné umístění podle tvaru těla.',
+      en: 'Custom typography placement tailored cleanly to the body contour.',
+    },
+  },
+];
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
@@ -57,8 +134,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       en: 'Gothic Surrealism: Botanical Eye & Mushroom',
     },
     subtitle: {
-      ru: 'Свободные авторские эскизы · Blackwork',
-      cs: 'Volné autorské návrhy · Blackwork',
+      ru: 'Свободные авторские эскизы · Графика',
+      cs: 'Volné autorské návrhy · Grafika',
       en: 'Original available flash · Blackwork',
     },
     description: {
@@ -258,9 +335,9 @@ export const SIZE_TIERS: SizeTier[] = [
     scaleFactor: 1.15,
     isExactAnchor: false,
     note: {
-      ru: 'Крупные композиции и сложные гербы оцениваются индивидуально после обсуждения эскиза и зоны.',
-      cs: 'Větší kompozice a složitější erby se oceňují individuálně po domluvě motivu a místa.',
-      en: 'Larger compositions and detailed crests are quoted individually after discussing placement.',
+      ru: 'Крупные композиции, олдскул и сложные гербы оцениваются индивидуально после обсуждения эскиза и зоны.',
+      cs: 'Větší kompozice, old school a složitější erby se oceňují individuálně po domluvě motivu a místa.',
+      en: 'Larger compositions, old school pieces, and crests are quoted individually after discussing placement.',
     },
   },
 ];
@@ -269,28 +346,73 @@ export const COPY = {
   ru: {
     nav: {
       works: 'Эскизы',
-      pricing: 'Размеры и цены',
+      gallery: 'Работы',
+      brows: 'Брови PMU',
+      pricing: 'Цены',
       artist: 'О мастере',
-      process: 'Сеанс',
       book: 'Записаться',
     },
     hero: {
-      eyebrow: 'Либерец · Наталия Омелаева',
+      eyebrow: 'Либерец · Натали Омелаева',
       titleStart: 'Искусство на коже',
       titleAccent: 'в тёмной эстетике',
       subtitle:
-        'Авторские готические эскизы, цветные мини-тату и эмблемы клубов в Либереце. Открыта запись на индивидуальные работы и модельные места по особой цене.',
+        'Графика, олдскул, минимализм и перманентный макияж бровей в Либерце. Создаю индивидуальные эскизы и воплощаю авторские работы с вниманием к безопасности и комфорту.',
       ctaPrimary: 'Записаться на сеанс',
-      ctaSecondary: 'Смотреть эскизы',
+      ctaSecondary: 'Смотреть работы',
       metaLocation: 'Либерец, Чехия',
       metaPrice: 'от 800 Kč',
-      metaModels: 'Набор моделей открыт',
+      metaModels: 'Тату и перманент бровей',
       badgeTop: 'Модель: Дракончик · 1 200 Kč',
       badgeBottom: 'Эскизы: Сюрреализм · от 1 500 Kč',
     },
+    artist: {
+      eyebrow: 'О мастере и кабинете',
+      title: 'Привет! Я Натали — тату-мастер из Либерца',
+      quote: '«Для меня татуировка — это не просто рисунок на теле, а часть вашей истории. Давайте создадим что-то уникальное вместе!»',
+      paragraphs: [
+        'Рисование и творчество всегда были частью моей жизни. Татуировка стала возможностью воплощать искусство на коже.',
+        'Работаю в разных стилях, но особенно люблю графику, олдскул и минимализм. Также профессионально занимаюсь перманентным макияжем бровей.',
+        'Создаю индивидуальные эскизы, учитывая ваши пожелания, и уделяю особое внимание качеству, безопасности и комфорту на каждом этапе.',
+      ],
+      stylesLabel: 'Ключевые направления',
+      styles: ['Графика', 'Олдскул', 'Минимализм', 'Цветные мини-тату', 'Перманент бровей'],
+      kabinetTitle: 'Мой кабинет в Либерце',
+      kabinetSubtitle: 'Приватное, чистое и уютное пространство, где всё подготовлено для спокойного и безопасного сеанса.',
+      studioFacts: [
+        { label: 'Город', value: 'Либерец, Чехия' },
+        { label: 'Стерильность', value: 'Одноразовые стерильные модули и сертифицированные пигменты' },
+        { label: 'Подготовка', value: 'Индивидуальный эскиз и примерка размера перед началом' },
+        { label: 'Услуги', value: 'Татуировки (графика, олдскул, минимализм) и перманент бровей' },
+      ],
+    },
+    finishedGallery: {
+      eyebrow: 'Готовые работы на коже',
+      title: 'Галерея татуировок',
+      subtitle:
+        'Реализованные проекты в тонкой линии, минимализме и графике. Нажмите на фото, чтобы рассмотреть детали или обсудить похожую идею.',
+      wantSimilar: 'Хочу похожий стиль',
+      zoom: 'Увеличить',
+    },
+    brows: {
+      eyebrow: 'Перманентный макияж',
+      title: 'Перманентный макияж бровей',
+      lead: 'Естественный, ухоженный взгляд без ежедневного подкрашивания.',
+      description:
+        'Выполняю перманентный макияж бровей с мягким пудровым эффектом: форма отрисовывается индивидуально с учётом черт лица до начала процедуры, а оттенок пигмента подбирается под ваш цветотип.',
+      stepsTitle: 'Этапы процедуры на примере работы',
+      steps: [
+        'До — оценка исходной формы, симметрии и пожеланий',
+        'Отрисовка формы — точное согласование эскиза бровей перед пигментацией',
+        'После — мягкая натуральная тень и аккуратная форма без грубых границ',
+      ],
+      galleryTitle: 'Результат: До · Отрисовка формы · После',
+      cta: 'Записаться на брови',
+      zoom: 'Рассмотреть работу',
+    },
     portfolio: {
       eyebrow: 'Свободные эскизы и направления',
-      title: 'Предложения для моделей и портфолио',
+      title: 'Предложения для моделей',
       subtitle:
         'Каждая афиша — реальное предложение мастера. Откройте эскиз, чтобы рассмотреть детали, или сразу перенесите его в заявку.',
       filters: {
@@ -330,116 +452,87 @@ export const COPY = {
         { id: 'sapphire', label: 'Сапфировый', hex: '#2B6CE6' },
       ],
     },
-    artist: {
-      eyebrow: 'Мастерская Naty Art & Tattoo',
-      title: 'Наталия Омелаева',
-      lead: 'Тату-мастер в Либереце. Работает на стыке готического блэкворка, тонких миниатюр и аккуратных цветных акцентов.',
-      body: 'Каждый эскиз адаптируется под место нанесения и пропорции тела. Если вы приходите моделью на авторскую задумку — получаете особую цену при том же уровне стерильности, пигментов и внимания к линиям.',
-      studioCardTitle: 'Условия работы в студии',
-      studioFacts: [
-        { label: 'Город', value: 'Либерец, Чехия' },
-        { label: 'Расходные материалы', value: 'Одноразовые стерильные модули и сертифицированные пигменты' },
-        { label: 'Подготовка', value: 'Примерка трансфера в нескольких размерах перед стартом' },
-        { label: 'Связь и запись', value: 'Личные сообщения в Instagram @naty_art_and_tattoo' },
-      ],
-      pillars: [
-        {
-          title: 'Авторские модельные эскизы',
-          text: 'Регулярный набор моделей на готовые готические задумки (от 1 500 Kč) и цветных мини-драконов (1 200 Kč).',
-        },
-        {
-          title: 'Цвет или чёрно-серый контур',
-          text: 'Насыщенные цветные градиенты для мини-тату и эмблем или строгая монохромная штриховка.',
-        },
-        {
-          title: 'Точная геометрия эмблем',
-          text: 'Гербы хоккейных, футбольных и баскетбольных клубов Либереца и мировых команд с ровной симметрией.',
-        },
-        {
-          title: 'Понятная система цен в Kč',
-          text: 'Чёткие ориентиры от 800 Kč за миниатюру; нестандартные проекты оцениваются заранее до начала сеанса.',
-        },
-      ],
-    },
     process: {
       eyebrow: 'Как проходит работа',
-      title: 'От сообщения до готовой татуировки',
+      title: 'От сообщения до готового результата',
       steps: [
         {
           num: '01',
           title: 'Заявка в Direct',
-          text: 'Выбираете свободный эскиз на сайте или присылаете свою идею, указываете размер и зону.',
+          text: 'Выбираете эскиз, готовую работу или перманент бровей и отправляете пожелания в Direct.',
         },
         {
           num: '02',
-          title: 'Согласование цены',
-          text: 'Уточняем оттенки, детали и точную стоимость в Kč, подбираем удобное окно в Либереце.',
+          title: 'Согласование деталей',
+          text: 'Уточняем оттенки, размер, стоимость в Kč и подбираем удобное время в Либерце.',
         },
         {
           num: '03',
-          title: 'Примерка и сеанс',
-          text: 'Прикладываем трансфер к коже в нужном масштабе, чтобы композиция сидела ровно, и приступаем к работе.',
+          title: 'Примерка и процедура',
+          text: 'Отрисовываем форму бровей или примеряем трансфер татуировки на коже до начала работы.',
         },
         {
           num: '04',
           title: 'Уход и заживление',
-          text: 'Получаете подробную памятку по заживлению и остаётесь на связи по любым вопросам.',
+          text: 'Получаете подробные рекомендации по заживлению и поддержку мастера на каждом этапе.',
         },
       ],
       faqTitle: 'Частые вопросы',
       faqs: [
         {
           q: 'Как записаться моделью на эскиз из публикаций?',
-          a: 'Выберите нужную карточку в разделе эскизов («Дракончик» за 1 200 Kč, «Око / Гриб» от 1 500 Kč или «Эмблемы клубов») и нажмите «Выбрать эскиз» — заявка сразу подставится в форму для отправки в Direct.',
+          a: 'Выберите нужную карточку в разделе предложений («Дракончик» за 1 200 Kč, «Око / Гриб» от 1 500 Kč или «Эмблемы клубов») и нажмите «Выбрать эскиз» — заявка сразу подставится в форму для отправки в Direct.',
         },
         {
-          q: 'Сколько стоит небольшая татуировка не из флеша?',
-          a: 'По памятке мастера: 1,5 см — от 800 Kč, 4 см — от 1 200 Kč, 6 см — от 1 500 Kč. Промежуточные и крупные размеры уточняются по сложности эскиза.',
+          q: 'Можно ли записаться к вам на перманентный макияж бровей?',
+          a: 'Да! В форме записи выберите пункт «Перманент бровей», укажите желаемые дни — и сразу перейдите в Instagram Direct для подбора времени.',
         },
         {
-          q: 'Можно ли выбрать другой цвет для мини-дракона?',
-          a: 'Да, условие акции — любой цвет на ваш вкус (синий, фиолетовый, красный, изумрудный и др.), кроме чисто чёрного.',
+          q: 'Сколько стоит небольшая татуировка по своему эскизу?',
+          a: 'По памятке мастера: 1,5 см — от 800 Kč, 4 см — от 1 200 Kč, 6 см — от 1 500 Kč. Промежуточные и крупные размеры уточняются по сложности.',
         },
         {
-          q: 'Где находится мастер и как узнать точный адрес?',
-          a: 'Мастер принимает в Либереце (Чехия). Точный адрес и время сеанса отправляются в личных сообщениях Instagram после согласования записи.',
+          q: 'Где находится ваш кабинет?',
+          a: 'Я принимаю в уютном приватном кабинете в Либерце (Чехия). Точный адрес отправляю в личных сообщениях после подтверждения записи.',
         },
       ],
     },
     booking: {
       eyebrow: 'Быстрая запись через Instagram Direct',
-      title: 'Собрать заявку для мастера',
+      title: 'Собрать заявку для Натали',
       subtitle:
-        'Укажите основные детали: сайт сформирует готовое сообщение, скопирует его в буфер обмена и откроет профиль мастера.',
-      typeLabel: 'Что вы хотите сделать',
-      typeModel: 'Пойти моделью на флеш',
-      typeCustom: 'Своя идея / Размер по сетке',
-      typeEmblem: 'Эмблема спортивного клуба',
-      sketchLabel: 'Эскиз или описание идеи',
-      sketchPlaceholder: 'Например: Красный дракончик «Not Today» или своя идея',
-      sizeLabel: 'Размер',
+        'Выберите услугу и укажите детали — сайт сформирует готовое сообщение, скопирует его и откроет Instagram Direct мастера.',
+      typeLabel: 'Что вас интересует',
+      typeModel: 'Модель на флеш',
+      typeCustom: 'Тату по своей идее',
+      typeBrows: 'Перманент бровей',
+      typeEmblem: 'Эмблема клуба',
+      sketchLabel: 'Эскиз, стиль или пожелание',
+      sketchPlaceholder: 'Например: флористика на рёбрах или пудровые брови',
+      sizeLabel: 'Размер (для тату)',
       sizeOptions: ['1,5 см', '2–3 см', '4 см', '5 см', '6 см', '7+ см'],
-      zoneLabel: 'Зона нанесения',
-      zonePlaceholder: 'Предплечье, запястье, ключица, голень…',
-      commentLabel: 'Цвет или желаемые дни',
-      commentPlaceholder: 'Например: фиолетовый цвет, выходные…',
+      zoneLabel: 'Зона / примечание',
+      zonePlaceholder: 'Предплечье, рёбра, запястье или форма бровей…',
+      commentLabel: 'Удобные дни и оттенки',
+      commentPlaceholder: 'Например: выходные, алый или графитовый…',
       previewTitle: 'Готовый текст для вставки в Direct',
       submitBtn: 'Скопировать и открыть Instagram',
       copyBtn: 'Скопировать текст',
       copiedToast: 'Текст заявки скопирован! Вставьте его в личные сообщения @naty_art_and_tattoo.',
-      directLinkHint: 'Или напишите в свободной форме напрямую:',
+      directLinkHint: 'Или напишите напрямую в свободной форме:',
     },
     footer: {
       city: 'Либерец · Чехия',
-      rights: 'Авторские татуировки и эскизы',
+      rights: 'Тату-мастерская и перманентный макияж бровей',
     },
   },
   cs: {
     nav: {
       works: 'Návrhy',
-      pricing: 'Velikosti a ceny',
-      artist: 'O tatérce',
-      process: 'Sezení',
+      gallery: 'Hotové práce',
+      brows: 'Obočí PMU',
+      pricing: 'Ceny',
+      artist: 'O mně',
       book: 'Objednat se',
     },
     hero: {
@@ -447,18 +540,62 @@ export const COPY = {
       titleStart: 'Umění na kůži',
       titleAccent: 'v temné estetice',
       subtitle:
-        'Autorské gotické návrhy, barevné mini-tetování a sportovní znaky v Liberci. Volné termíny pro individuální motivy i zvýhodněná místa pro modely.',
+        'Grafika, old school, minimalismus a permanentní make-up obočí v Liberci. Tvořím individuální návrhy s důrazem na kvalitu, bezpečnost a pohodlí.',
       ctaPrimary: 'Objednat se na sezení',
-      ctaSecondary: 'Prohlédnout návrhy',
+      ctaSecondary: 'Prohlédnout práce',
       metaLocation: 'Liberec, Česko',
       metaPrice: 'od 800 Kč',
-      metaModels: 'Hledám modely',
+      metaModels: 'Tetování a PMU obočí',
       badgeTop: 'Model: Dráček · 1 200 Kč',
       badgeBottom: 'Flash: Surrealismus · od 1 500 Kč',
     },
+    artist: {
+      eyebrow: 'O tatérce a studiu',
+      title: 'Ahoj! Jsem Natali — tatérka z Liberce',
+      quote: '„Tetování pro mě není jen obrázek na těle, ale součást vašeho příběhu. Pojďme společně vytvořit něco jedinečného!“',
+      paragraphs: [
+        'Kreslení a tvoření byly vždy součástí mého života. Tetování se stalo cestou, jak přenést umění přímo na kůži.',
+        'Pracuji v různých stylech, ale nejraději mám grafiku, old school a minimalismus. Věnuji se také permanentnímu make-upu obočí.',
+        'Navrhuji motivy na míru podle vašich představ a kladu velký důraz na kvalitu, hygienu, bezpečnost a vaše pohodlí.',
+      ],
+      stylesLabel: 'Hlavní zaměření',
+      styles: ['Grafika', 'Old School', 'Minimalismus', 'Barevné mini-tetování', 'PMU obočí'],
+      kabinetTitle: 'Můj salon v Liberci',
+      kabinetSubtitle: 'Čisté, klidné a soukromé studio, kde je vše připraveno pro bezpečné a příjemné sezení.',
+      studioFacts: [
+        { label: 'Město', value: 'Liberec, Česká republika' },
+        { label: 'Sterilita', value: 'Jednorázové sterilní moduly a certifikované pigmenty' },
+        { label: 'Příprava', value: 'Individuální návrh a zkouška velikosti předem' },
+        { label: 'Služby', value: 'Tetování (grafika, old school, minimalismus) a PMU obočí' },
+      ],
+    },
+    finishedGallery: {
+      eyebrow: 'Hotové práce na kůži',
+      title: 'Galerie tetování',
+      subtitle:
+        'Realizované práce v jemné lince, minimalismu a grafice. Kliknutím zvětšíte detail nebo poptáte podobný styl.',
+      wantSimilar: 'Chci podobný styl',
+      zoom: 'Detail',
+    },
+    brows: {
+      eyebrow: 'Permanentní make-up',
+      title: 'Permanentní make-up obočí',
+      lead: 'Přirozený a upravený vzhled bez každodenního líčení.',
+      description:
+        'Provádím pudrové stínování obočí s jemným přechodem: tvar navrhuji a zakresluji individuálně před samotným zákrokem a odstín ladím podle vašeho barevného typu.',
+      stepsTitle: 'Průběh na ukázce práce',
+      steps: [
+        'Před — zhodnocení přirozeného tvaru, symetrie a přání',
+        'Zakreslení tvaru — přesné odsouhlasení linie před pigmentací',
+        'Po — jemný pudrový efekt bez ostrých nepřirozených hran',
+      ],
+      galleryTitle: 'Výsledek: Před · Zakreslení tvaru · Po',
+      cta: 'Objednat se na obočí',
+      zoom: 'Zobrazit detail',
+    },
     portfolio: {
       eyebrow: 'Volné návrhy a směry',
-      title: 'Nabídky pro modely a portfolio',
+      title: 'Nabídky pro modely',
       subtitle:
         'Každá karta vychází ze skutečné nabídky tatérky. Prohlédněte si detaily nebo motiv rovnou přeneste do poptávky.',
       filters: {
@@ -498,99 +635,69 @@ export const COPY = {
         { id: 'sapphire', label: 'Safírová', hex: '#2B6CE6' },
       ],
     },
-    artist: {
-      eyebrow: 'Ateliér Naty Art & Tattoo',
-      title: 'Nataliia Omelaieva',
-      lead: 'Tatérka v Liberci zaměřená na gotický blackwork, jemné miniatury a čisté barevné akcenty.',
-      body: 'Každý návrh se přizpůsobuje anatomii těla a zvolenému místu. Pokud se hlásíte jako model na autorský flash, získáte zvýhodněnou cenu při stejném standardu sterility a pigmentů.',
-      studioCardTitle: 'Standardy studia',
-      studioFacts: [
-        { label: 'Město', value: 'Liberec, Česká republika' },
-        { label: 'Hygiena', value: 'Jednorázové sterilní moduly a certifikované pigmenty' },
-        { label: 'Příprava', value: 'Zkouška obtisku v několika velikostech před tetováním' },
-        { label: 'Kontakt', value: 'Zprávy na Instagramu @naty_art_and_tattoo' },
-      ],
-      pillars: [
-        {
-          title: 'Autorské modely',
-          text: 'Pravidelné nabídky pro modely na gotické návrhy (od 1 500 Kč) i barevné mini-dráčky (1 200 Kč).',
-        },
-        {
-          title: 'Barva i čistá grafika',
-          text: 'Syté barevné přechody pro mini-tetování a erby, nebo ostré černošedé stínování.',
-        },
-        {
-          title: 'Přesné sportovní erby',
-          text: 'Znaky libereckých i světových hokejových, fotbalových a basketbalových týmů s čistou symetrií.',
-        },
-        {
-          title: 'Jasné ceny v Kč',
-          text: 'Miniatury od 800 Kč, individuální projekty vždy naceněné předem bez skrytých příplatků.',
-        },
-      ],
-    },
     process: {
       eyebrow: 'Jak to probíhá',
-      title: 'Od zprávy k hotovému tetování',
+      title: 'Od zprávy k hotovému výsledku',
       steps: [
         {
           num: '01',
           title: 'Zpráva do Directu',
-          text: 'Vyberete volný návrh nebo pošlete vlastní představu, velikost a místo na těle.',
+          text: 'Vyberete návrh, hotový styl nebo PMU obočí a pošlete poptávku do Directu.',
         },
         {
           num: '02',
-          title: 'Domluva ceny',
-          text: 'Doladíme odstíny, detaily a přesnou cenu v Kč, vybereme termín v Liberci.',
+          title: 'Domluva detailů',
+          text: 'Doladíme odstíny, velikost, cenu v Kč a vybereme termín v Liberci.',
         },
         {
           num: '03',
-          title: 'Obtisk a sezení',
-          text: 'Před zahájením přiložíme obtisk v ideálním měřítku, aby motiv přirozeně seděl.',
+          title: 'Zkouška a procedura',
+          text: 'Před zahájením zakreslíme tvar obočí nebo přiložíme obtisk tetování v ideálním měřítku.',
         },
         {
           num: '04',
-          title: 'Hojení a podpora',
-          text: 'Dostanete jasný návod k péči a v případě otázek zůstáváme v kontaktu.',
+          title: 'Péče a hojení',
+          text: 'Dostanete jasný návod k následné péči a podporu během celého hojení.',
         },
       ],
       faqTitle: 'Časté dotazy',
       faqs: [
         {
           q: 'Jak se přihlásit jako model na volný flash?',
-          a: 'Vyberte kartu v galerii výše (Dráček za 1 200 Kč, Oko / Houba od 1 500 Kč nebo Znaky klubů) a klikněte na „Vybrat návrh“ — text se automaticky předvyplní.',
+          a: 'Vyberte kartu v sekci nabídek (Dráček za 1 200 Kč, Oko / Houba od 1 500 Kč nebo Znaky klubů) a klikněte na „Vybrat návrh“ — text se automaticky předvyplní.',
+        },
+        {
+          q: 'Mohu se objednat i na permanentní make-up obočí?',
+          a: 'Ano! Ve formuláři zvolte „PMU obočí“, připište preferované termíny a pokračujte do Instagram Directu.',
         },
         {
           q: 'Kolik stojí vlastní malý motiv mimo flash?',
           a: 'Orientačně dle tabulky: 1,5 cm od 800 Kč, 4 cm od 1 200 Kč, 6 cm od 1 500 Kč. Finální cena závisí na složitosti.',
         },
         {
-          q: 'Mohu si u dráčka vybrat jinou barvu?',
-          a: 'Ano, podmínkou nabídky je jakákoli barva podle vašeho výběru (modrá, fialová, červená aj.) kromě čistě černé.',
-        },
-        {
-          q: 'Kde přesně v Liberci tetujete?',
-          a: 'Přesnou adresu studia a dostupné termíny posílám v soukromých zprávách po domluvě motivu.',
+          q: 'Kde v Liberci tetujete?',
+          a: 'Pracuji v útulném soukromém studiu v Liberci. Přesnou adresu zasílám do zpráv po potvrzení termínu.',
         },
       ],
     },
     booking: {
       eyebrow: 'Rychlá poptávka přes Instagram Direct',
-      title: 'Připravit zprávu pro tatérku',
+      title: 'Připravit zprávu pro Natali',
       subtitle:
-        'Vyplňte základní údaje — formulář sestaví přehlednou zprávu, zkopíruje ji a otevře profil tatérky.',
-      typeLabel: 'O co máte zájem',
-      typeModel: 'Hlásím se jako model na flash',
-      typeCustom: 'Vlastní motiv / Dle velikosti',
-      typeEmblem: 'Znak sportovního klubu',
-      sketchLabel: 'Vybraný motiv nebo představa',
-      sketchPlaceholder: 'Např. červený dráček „Not Today“ nebo vlastní motiv',
-      sizeLabel: 'Velikost',
+        'Vyplňte základní údaje — formulář sestaví přehlednou zprávu, zkopíruje ji a otevře Instagram Direct tatérky.',
+      typeLabel: 'O jakou službu máte zájem',
+      typeModel: 'Model na flash',
+      typeCustom: 'Tetování na míru',
+      typeBrows: 'PMU obočí',
+      typeEmblem: 'Znak klubu',
+      sketchLabel: 'Motiv, styl nebo přání',
+      sketchPlaceholder: 'Např. květinový motiv na žebra nebo pudrové obočí',
+      sizeLabel: 'Velikost (pro tetování)',
       sizeOptions: ['1,5 cm', '2–3 cm', '4 cm', '5 cm', '6 cm', '7+ cm'],
-      zoneLabel: 'Umístění na těle',
-      zonePlaceholder: 'Předloktí, zápěstí, klíční kost, lýtko…',
-      commentLabel: 'Barva nebo termín',
-      commentPlaceholder: 'Např. fialová barva, víkend…',
+      zoneLabel: 'Místo / poznámka',
+      zonePlaceholder: 'Předloktí, žebra, zápěstí nebo tvar obočí…',
+      commentLabel: 'Preferovaný termín a odstín',
+      commentPlaceholder: 'Např. víkend, karmínová nebo přírodní hnědá…',
       previewTitle: 'Připravený text do Directu',
       submitBtn: 'Zkopírovat a otevřít Instagram',
       copyBtn: 'Zkopírovat text',
@@ -599,15 +706,16 @@ export const COPY = {
     },
     footer: {
       city: 'Liberec · Česká republika',
-      rights: 'Autorské tetování a návrhy',
+      rights: 'Tetovací studio a permanentní make-up obočí',
     },
   },
   en: {
     nav: {
-      works: 'Flash & Art',
-      pricing: 'Sizing & Rates',
-      artist: 'Artist',
-      process: 'Process',
+      works: 'Flash',
+      gallery: 'Gallery',
+      brows: 'PMU Brows',
+      pricing: 'Pricing',
+      artist: 'About Me',
       book: 'Book Session',
     },
     hero: {
@@ -615,18 +723,62 @@ export const COPY = {
       titleStart: 'Skin Artistry',
       titleAccent: 'in Dark Aesthetic',
       subtitle:
-        'Original gothic flash, vibrant mini-tattoos, and sports club crests in Liberec. Open for custom commissions and special-rate model slots.',
+        'Fine-line graphics, old school, minimalism, and permanent eyebrow makeup in Liberec. Custom designs crafted with full focus on quality, safety, and comfort.',
       ctaPrimary: 'Book a Session',
-      ctaSecondary: 'Explore Flash',
+      ctaSecondary: 'Explore Works',
       metaLocation: 'Liberec, Czechia',
       metaPrice: 'from 800 Kč',
-      metaModels: 'Model calls open',
+      metaModels: 'Tattoos & PMU Brows',
       badgeTop: 'Model: Mini-Dragon · 1,200 Kč',
       badgeBottom: 'Flash: Surrealism · from 1,500 Kč',
     },
+    artist: {
+      eyebrow: 'About the Artist & Studio',
+      title: 'Hi! I’m Natali — Tattoo Artist in Liberec',
+      quote: '“For me, a tattoo is not just a drawing on the skin — it is part of your story. Let’s create something unique together!”',
+      paragraphs: [
+        'Drawing and art have always been part of my life. Tattooing became my way to bring art to life on skin.',
+        'I work across multiple styles, with a special love for graphic blackwork, old school, and minimalism. I also specialize in permanent eyebrow makeup.',
+        'Every custom design is tailored to your wishes with meticulous attention to hygiene, safety, and comfort.',
+      ],
+      stylesLabel: 'Core Specialties',
+      styles: ['Graphic Blackwork', 'Old School', 'Minimalism', 'Color Mini-Tattoos', 'PMU Brows'],
+      kabinetTitle: 'My Studio Room in Liberec',
+      kabinetSubtitle: 'A clean, private, and calm studio space prepared for safe and comfortable sessions.',
+      studioFacts: [
+        { label: 'City', value: 'Liberec, Czech Republic' },
+        { label: 'Hygiene', value: 'Single-use sterile needle cartridges & certified pigments' },
+        { label: 'Preparation', value: 'Custom design & multi-size stencil fitting before starting' },
+        { label: 'Services', value: 'Tattoos (graphic, old school, minimalism) & PMU brows' },
+      ],
+    },
+    finishedGallery: {
+      eyebrow: 'Finished Works on Skin',
+      title: 'Tattoo Portfolio Gallery',
+      subtitle:
+        'Completed pieces in fine-line, minimalism, and graphic style. Click any piece to inspect up close or request a similar style.',
+      wantSimilar: 'Request Similar Style',
+      zoom: 'Inspect',
+    },
+    brows: {
+      eyebrow: 'Permanent Makeup',
+      title: 'Permanent Eyebrow Makeup',
+      lead: 'Natural, defined brows every day without daily makeup.',
+      description:
+        'I perform soft powder / ombré permanent brow makeup: brow geometry is carefully mapped to your facial features before pigment application, and shades are matched to your natural undertone.',
+      stepsTitle: 'Procedure Flow',
+      steps: [
+        'Before — assessing natural symmetry, hair growth, and desired shape',
+        'Shape mapping — exact outline approved together prior to shading',
+        'After — soft powdery gradient with clean, natural-looking edges',
+      ],
+      galleryTitle: 'Result: Before · Shape Mapping · After',
+      cta: 'Book Brow Appointment',
+      zoom: 'Inspect Result',
+    },
     portfolio: {
       eyebrow: 'Available Flash & Directions',
-      title: 'Model Calls & Portfolio',
+      title: 'Model Calls & Flash',
       subtitle:
         'Each card represents a real studio offer. Inspect any design up close or carry it straight into your booking brief.',
       filters: {
@@ -666,55 +818,24 @@ export const COPY = {
         { id: 'sapphire', label: 'Sapphire', hex: '#2B6CE6' },
       ],
     },
-    artist: {
-      eyebrow: 'Naty Art & Tattoo Atelier',
-      title: 'Nataliia Omelaieva',
-      lead: 'Liberec-based tattoo artist combining dark gothic blackwork, fine miniatures, and expressive color accents.',
-      body: 'Every design is scaled to fit your body flow and placement. Applying as a model for original flash gives you a special studio rate with the exact same hygiene, inks, and attention to detail.',
-      studioCardTitle: 'Studio Standards',
-      studioFacts: [
-        { label: 'City', value: 'Liberec, Czech Republic' },
-        { label: 'Hygiene', value: 'Single-use sterile needle cartridges & certified inks' },
-        { label: 'Preparation', value: 'Multi-size stencil check on skin before starting' },
-        { label: 'Booking', value: 'Instagram Direct @naty_art_and_tattoo' },
-      ],
-      pillars: [
-        {
-          title: 'Original Model Calls',
-          text: 'Regular model spots for gothic surreal flash (from 1,500 Kč) and color mini-dragons (1,200 Kč).',
-        },
-        {
-          title: 'Color or Monochrome',
-          text: 'Smooth color gradients for mini pieces and crests, or crisp black-and-grey linework.',
-        },
-        {
-          title: 'Precision Club Emblems',
-          text: 'Hockey, football, and basketball crests from Liberec and European clubs with clean symmetry.',
-        },
-        {
-          title: 'Clear CZK Pricing',
-          text: 'Miniatures start at 800 Kč; larger custom projects are always quoted upfront.',
-        },
-      ],
-    },
     process: {
       eyebrow: 'Session Workflow',
-      title: 'From DM to Healed Ink',
+      title: 'From DM to Finished Result',
       steps: [
         {
           num: '01',
           title: 'Send Brief',
-          text: 'Pick an available flash piece or share your idea, size, and placement via Instagram DM.',
+          text: 'Choose a flash piece, finished tattoo style, or PMU brows and message via Instagram DM.',
         },
         {
           num: '02',
-          title: 'Confirm Quote',
-          text: 'We align on colors, details, and exact CZK pricing, then lock in your date in Liberec.',
+          title: 'Confirm Details',
+          text: 'We align on shades, size, exact CZK pricing, and pick your date in Liberec.',
         },
         {
           num: '03',
-          title: 'Stencil & Session',
-          text: 'We test stencil placement and scale directly on your skin before starting the session.',
+          title: 'Mapping & Session',
+          text: 'We map brow geometry or test tattoo stencil placement on your skin before starting.',
         },
         {
           num: '04',
@@ -726,39 +847,40 @@ export const COPY = {
       faqs: [
         {
           q: 'How do I apply for a model flash slot?',
-          a: 'Choose a card in the portfolio above (1,200 Kč Mini-Dragon, Surrealism from 1,500 Kč, or Sports Emblems) and click "Select Piece" to pre-fill your DM brief.',
+          a: 'Choose a card in the flash section (1,200 Kč Mini-Dragon, Surrealism from 1,500 Kč, or Sports Emblems) and click "Select Piece" to pre-fill your DM brief.',
+        },
+        {
+          q: 'Can I book permanent eyebrow makeup as well?',
+          a: 'Yes! Select "PMU Brows" in the booking section, add your preferred dates, and send the brief directly in Instagram DM.',
         },
         {
           q: 'How much does a small custom tattoo cost?',
-          a: 'According to the artist chart: 1.5 cm from 800 Kč, 4 cm from 1,200 Kč, 6 cm from 1,500 Kč. Intermediate or larger pieces are quoted by detail.',
+          a: 'According to the artist chart: 1.5 cm from 800 Kč, 4 cm from 1,200 Kč, 6 cm from 1,500 Kč. Larger or detailed pieces are quoted individually.',
         },
         {
-          q: 'Can I pick any color for the mini-dragon?',
-          a: 'Yes! Any color of your choice (blue, purple, crimson, emerald, etc.) except solid black is included in the 1,200 Kč model offer.',
-        },
-        {
-          q: 'Where in Liberec is the studio located?',
-          a: 'Exact studio directions and available time slots are sent privately in Instagram Direct once your booking is confirmed.',
+          q: 'Where in Liberec is your studio located?',
+          a: 'I work in a private, comfortable studio room in Liberec, Czechia. Exact directions are sent once your appointment is confirmed.',
         },
       ],
     },
     booking: {
       eyebrow: 'Quick Instagram Direct Brief',
-      title: 'Prepare Your Inquiry',
+      title: 'Prepare Your Message for Natali',
       subtitle:
-        'Fill in the essentials — your structured brief is copied to clipboard and Instagram opens ready to paste.',
-      typeLabel: 'Inquiry Type',
+        'Select your service and fill in the essentials — your structured brief is copied and Instagram opens ready to paste.',
+      typeLabel: 'Service',
       typeModel: 'Model Flash Slot',
-      typeCustom: 'Custom Idea / Size Chart',
-      typeEmblem: 'Sports Club Emblem',
-      sketchLabel: 'Chosen Flash or Idea',
-      sketchPlaceholder: 'E.g. Crimson mini-dragon "Not Today" or custom concept',
-      sizeLabel: 'Size',
+      typeCustom: 'Custom Tattoo',
+      typeBrows: 'PMU Brows',
+      typeEmblem: 'Club Emblem',
+      sketchLabel: 'Design, Style or Request',
+      sketchPlaceholder: 'E.g. Floral rib tattoo or powder brows',
+      sizeLabel: 'Size (for tattoos)',
       sizeOptions: ['1.5 cm', '2–3 cm', '4 cm', '5 cm', '6 cm', '7+ cm'],
-      zoneLabel: 'Body Placement',
-      zonePlaceholder: 'Forearm, wrist, collarbone, calf…',
-      commentLabel: 'Color or Schedule Notes',
-      commentPlaceholder: 'E.g. violet shade, weekends…',
+      zoneLabel: 'Placement / Note',
+      zonePlaceholder: 'Forearm, ribs, wrist or brow shape…',
+      commentLabel: 'Preferred Dates & Shades',
+      commentPlaceholder: 'E.g. weekends, crimson or soft brown…',
       previewTitle: 'Ready-to-paste DM Message',
       submitBtn: 'Copy Brief & Open Instagram',
       copyBtn: 'Copy Text',
@@ -767,7 +889,7 @@ export const COPY = {
     },
     footer: {
       city: 'Liberec · Czech Republic',
-      rights: 'Bespoke Tattoos & Original Flash',
+      rights: 'Tattoo Atelier & Permanent Eyebrow Makeup',
     },
   },
 } as const;

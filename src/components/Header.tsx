@@ -22,10 +22,11 @@ export const Header: React.FC<HeaderProps> = ({ locale, setLocale, onNavigate })
   }, []);
 
   const navLinks = [
+    { id: 'artist', label: t.artist },
+    { id: 'finished-gallery', label: t.gallery },
+    { id: 'brows', label: t.brows },
     { id: 'portfolio', label: t.works },
     { id: 'pricing', label: t.pricing },
-    { id: 'artist', label: t.artist },
-    { id: 'process', label: t.process },
   ];
 
   const handleLinkClick = (id: string) => {
@@ -37,12 +38,12 @@ export const Header: React.FC<HeaderProps> = ({ locale, setLocale, onNavigate })
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#272730] bg-[#050506]/90 backdrop-blur-md'
-          : 'border-b border-transparent bg-gradient-to-b from-[#050506]/90 to-transparent'
+          ? 'border-b border-[#272730] bg-[#050506]/92 backdrop-blur-md'
+          : 'border-b border-transparent bg-gradient-to-b from-[#050506]/95 to-transparent'
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
-        {/* Brand */}
+        {/* Brand with Gothic Blackletter */}
         <a
           href="#top"
           onClick={(e) => {
@@ -52,13 +53,13 @@ export const Header: React.FC<HeaderProps> = ({ locale, setLocale, onNavigate })
           className="group flex items-center gap-3 text-[#EAE6E1] focus-visible:outline-none"
         >
           <MoonPhaseMark className="h-4 w-auto text-[#A3A3AC] transition-colors group-hover:text-[#EAE6E1]" />
-          <span className="font-display text-xl font-semibold tracking-wide sm:text-2xl">
+          <span className="font-blackletter text-2xl tracking-wide sm:text-[1.7rem]">
             Naty Art <span className="text-[#C81E28]">&amp;</span> Tattoo
           </span>
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 xl:flex">
           {navLinks.map((link) => (
             <button
               key={link.id}
@@ -72,8 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, setLocale, onNavigate })
         </nav>
 
         {/* Actions */}
-        <div className="hidden items-center gap-3 lg:flex">
-          {/* Locale Switcher */}
+        <div className="hidden items-center gap-3 xl:flex">
           <div
             role="group"
             aria-label="Language switcher"
@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, setLocale, onNavigate })
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-[#272730] bg-[#0D0D10] text-[#EAE6E1] lg:hidden"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-[#272730] bg-[#0D0D10] text-[#EAE6E1] xl:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, setLocale, onNavigate })
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-b border-[#272730] bg-[#050506]/98 px-5 pb-6 pt-3 backdrop-blur-lg lg:hidden">
+        <div className="border-b border-[#272730] bg-[#050506]/98 px-5 pb-6 pt-3 backdrop-blur-lg xl:hidden">
           <nav className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <button

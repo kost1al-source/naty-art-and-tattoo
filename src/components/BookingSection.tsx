@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Copy, ExternalLink, Instagram } from 'lucide-react';
-import { COPY, INSTAGRAM_HANDLE, INSTAGRAM_URL, Locale } from '../data/content';
+import { COPY, IMAGES, INSTAGRAM_HANDLE, INSTAGRAM_URL, Locale } from '../data/content';
 import { FiligreeCorner, MoonPhaseMark } from './GothicOrnaments';
 
+export type BookingType = 'model' | 'custom' | 'brows' | 'emblem';
+
 export interface BookingPrefill {
-  type: 'model' | 'custom' | 'emblem';
+  type: BookingType;
   sketch: string;
   size: string;
   colorNote?: string;
@@ -19,14 +21,13 @@ interface BookingSectionProps {
 export const BookingSection: React.FC<BookingSectionProps> = ({ locale, prefill }) => {
   const t = COPY[locale].booking;
 
-  const [requestType, setRequestType] = useState<'model' | 'custom' | 'emblem'>('model');
+  const [requestType, setRequestType] = useState<BookingType>('model');
   const [sketch, setSketch] = useState('');
   const [size, setSize] = useState<string>(t.sizeOptions[2]);
   const [zone, setZone] = useState('');
   const [comment, setComment] = useState('');
   const [copied, setCopied] = useState(false);
 
-  // Sync size unit wording when locale switches if user hasn't typed a custom string
   useEffect(() => {
     setSize((prev) => {
       if (locale === 'ru') return prev.replace('cm', 'см').replace('1.5', '1,5');
@@ -43,16 +44,17 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ locale, prefill 
     if (prefill.colorNote) setComment(prefill.colorNote);
   }, [prefill]);
 
-  const typeLabelMap = {
+  const typeLabelMap: Record<BookingType, string> = {
     model: t.typeModel,
     custom: t.typeCustom,
+    brows: t.typeBrows,
     emblem: t.typeEmblem,
   };
 
   const formattedMessage = [
     `Naty Art & Tattoo — ${typeLabelMap[requestType]}`,
     sketch.trim() ? `• ${t.sketchLabel}: ${sketch.trim()}` : null,
-    size.trim() ? `• ${t.sizeLabel}: ${size.trim()}` : null,
+    requestType !== 'brows' && size.trim() ? `• ${t.sizeLabel}: ${size.trim()}` : null,
     zone.trim() ? `• ${t.zoneLabel}: ${zone.trim()}` : null,
     comment.trim() ? `• ${t.commentLabel}: ${comment.trim()}` : null,
   ]
@@ -77,13 +79,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ locale, prefill 
 
   return (
     <section id="booking" className="relative overflow-hidden bg-[#0D0D10] py-20 sm:py-28">
-      <div
-        className="pointer-events-none absolute -bottom-24 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full crimson-aura blur-3xl"
-        aria-hidden="true"
-      />
+      {/* Subtle crimson smoke atmosphere */}
+      <div className="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
+        <img
+          src={IMAGES.smokeBg}
+          alt=""
+          className="h-full w-full object-cover object-bottom"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-[#0D0D10]/70 to-[#0D0D10]" />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="iron-frame relative overflow-hidden rounded-sm bg-[#050506] p-6 sm:p-10 lg:p-14">
+        <div className="iron-frame relative overflow-hidden rounded-sm bg-[#050506]/95 p-6 backdrop-blur-sm sm:p-10 lg:p-14">
           <FiligreeCorner position="tl" className="absolute left-3 top-3" />
           <FiligreeCorner position="tr" className="absolute right-3 top-3" />
           <FiligreeCorner position="bl" className="absolute bottom-3 left-3" />
@@ -97,7 +104,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ locale, prefill 
                   <MoonPhaseMark className="h-3.5 w-auto text-[#EAE6E1]" />
                   <span>{t.eyebrow}</span>
                 </div>
-                <h2 className="mt-4 font-display text-4xl font-semibold text-[#EAE6E1] sm:text-5xl">
+                <h2 className="mt-4 font-gothic-sc text-4xl font-semibold text-[#EAE6E1] sm:text-5xl">
                   {t.title}
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-[#A3A3AC]">
@@ -122,13 +129,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ locale, prefill 
 
             {/* Right Interactive Brief Builder */}
             <form onSubmit={handleSubmit} className="space-y-5 lg:col-span-7">
-              {/* Type Chips */}
               <div>
                 <p className="text-xs font-semibold tracking-wider text-[#A3A3AC] uppercase">
                   {t.typeLabel}
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
-                  {(['model', 'custom', 'emblem'] as const).map((typeKey) => {
+                  {(['model', 'custom', 'brows', 'emblem'] as const).map((typeKey) => {
                     const active = requestType === typeKey;
                     return (
                       <button
@@ -148,31 +154,32 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ locale, prefill 
                 </div>
               </div>
 
-              {/* Size quick chips */}
-              <div>
-                <p className="text-xs font-semibold tracking-wider text-[#A3A3AC] uppercase">
-                  {t.sizeLabel}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {t.sizeOptions.map((opt) => {
-                    const active = size === opt;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setSize(opt)}
-                        className={`min-h-[38px] cursor-pointer rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
-                          active
-                            ? 'border-[#C81E28] bg-[#9E131B]/30 text-[#EAE6E1]'
-                            : 'border-[#272730] bg-[#0D0D10] text-[#A3A3AC] hover:text-[#EAE6E1]'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    );
-                  })}
+              {requestType !== 'brows' && (
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-[#A3A3AC] uppercase">
+                    {t.sizeLabel}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {t.sizeOptions.map((opt) => {
+                      const active = size === opt;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setSize(opt)}
+                          className={`min-h-[38px] cursor-pointer rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
+                            active
+                              ? 'border-[#C81E28] bg-[#9E131B]/30 text-[#EAE6E1]'
+                              : 'border-[#272730] bg-[#0D0D10] text-[#A3A3AC] hover:text-[#EAE6E1]'
+                          }`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
